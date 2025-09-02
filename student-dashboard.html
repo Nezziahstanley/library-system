@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="images/logo.png" alt="Library Logo" class="logo">
+        <h1>Federal Polytechnic Ugep Library</h1>
+        <nav>
+            <a href="borrowings.html">My Borrowings</a>
+            <a href="fines.html">My Fines</a>
+            <a href="notifications.html">Notifications</a>
+            <div class="profile-dropdown">
+                <a href="#" class="profile-link">Profile</a>
+                <div class="profile-dropdown-content">
+                    <a href="profile.html">Edit Profile</a>
+                    <a href="logout.html">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <section id="userProfile">
+            <img id="userProfilePicture" src="" alt="Profile Picture" style="display: none;">
+            <p><strong>Name:</strong> <span id="userFullName"></span></p>
+            <p><strong>Username:</strong> <span id="userUsername"></span></p>
+            <p><strong>Email:</strong> <span id="userEmail"></span></p>
+            <p><strong>Level:</strong> <span id="userLevel"></span></p>
+            <p><strong>Role:</strong> <span id="userRole"></span></p>
+        </section>
+
+        <section id="searchContent">
+            <h2>Search Catalog</h2>
+            <form id="searchForm">
+                <input type="text" name="query" placeholder="Search books..." required>
+                <select name="searchType">
+                    <option value="all">All</option>
+                    <option value="title">Title</option>
+                    <option value="author">Author</option>
+                    <option value="category">Category</option>
+                    <option value="publication_year">Publication Year</option>
+                </select>
+                <button type="submit" class="btn">Search</button>
+            </form>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Publication Year</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="searchResultsTable"></tbody>
+            </table>
+        </section>
+
+        <section id="libraryContent">
+            <div id="fines" style="display: none;">
+                <h3>My Fines</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="finesTable"></tbody>
+                </table>
+            </div>
+            <h2>Library Resources</h2>
+            <div id="departmentBooks"></div>
+        </section>
+    </main>
+    <script src="scripts.js"></script>
+</body>
+</html>

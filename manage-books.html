@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="images/logo.png" alt="Library Logo" class="logo">
+        <h1>Federal Polytechnic Ugep Library</h1>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="notify.html">My Notifications</a>
+            <div class="profile-dropdown">
+                <a href="#" class="profile-link">Profile</a>
+                <div class="profile-dropdown-content">
+                    <a href="profile.html">Edit Profile</a>
+                    <a href="logout.html">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <h2>Manage Books</h2>
+        <h3>Add New Book</h3>
+        <form id="addBookForm">
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="author" placeholder="Author" required>
+            <input type="text" name="isbn" placeholder="ISBN" required>
+            <input type="number" name="publication_year" placeholder="Publication Year" required>
+            <input type="text" name="category" placeholder="Category" required>
+            <button type="submit" class="btn">Add Book</button>
+        </form>
+        <h3>Books List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Publication Year</th>
+                    <th>Category</th>
+                    <th>Available</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="booksTable"></tbody>
+        </table>
+
+        <!-- Edit Book Modal -->
+        <div id="editBookModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Edit Book</h3>
+                <form id="editBookForm">
+                    <input type="hidden" name="bookId" id="editBookId">
+                    <input type="text" name="title" id="editTitle" placeholder="Title" required>
+                    <input type="text" name="author" id="editAuthor" placeholder="Author" required>
+                    <input type="text" name="isbn" id="editIsbn" placeholder="ISBN" required>
+                    <input type="number" name="publication_year" id="editPublicationYear" placeholder="Publication Year" required>
+                    <input type="text" name="category" id="editCategory" placeholder="Category" required>
+                    <button type="submit" class="btn">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federal Polytechnic Ugep Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="images/logo.png" alt="Library Logo" class="logo">
+        <h1>Federal Polytechnic Ugep Library</h1>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="manage-books.html">Manage Books</a>
+            <a href="manage-users.html">Manage Users</a>
+            <a href="manage-fines.html">Manage Fines</a>
+            <a href="report.html">Reports</a>
+            <div class="profile-dropdown">
+                <a href="#">Profile</a>
+                <div class="profile-dropdown-content">
+                    <a href="profile.html">View Profile</a>
+                    <a href="logout.html">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">      
+        <!-- All Borrowings Table -->
+        <h3>All Borrowings</h3>
+        <table id="borrowingsManageTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Book</th>
+                    <th>Borrow Date</th>
+                    <th>Due Date</th>
+                    <th>Return Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Populated dynamically by scripts.js -->
+            </tbody>
+        </table>
+
+        <!-- Notifications -->
+        <div id="notifications" style="display: none;">
+            <h3>Notifications</h3>
+            <div id="notificationsList"></div>
+        </div>
+    </div>
+
+    <!-- Manage Books Modal -->
+    <div id="manageBooksModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Manage Books</h3>
+            <form id="addBookForm">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required>
+                <label for="author">Author:</label>
+                <input type="text" id="author" name="author" required>
+                <label for="isbn">ISBN:</label>
+                <input type="text" id="isbn" name="isbn" required>
+                <label for="publication_year">Publication Year:</label>
+                <input type="number" id="publication_year" name="publication_year" required>
+                <label for="category">Category:</label>
+                <input type="text" id="category" name="category" required>
+                <button type="submit" class="btn">Add Book</button>
+            </form>
+            <h3>Books List</h3>
+            <table id="booksTable">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Publication Year</th>
+                        <th>Category</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
